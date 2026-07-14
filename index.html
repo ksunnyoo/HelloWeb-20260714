@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="매일 새로운 영감을 주는 명언 생성기. 무작위 명언을 만나고, 나만의 명언을 추가·관리하세요." />
+  <meta name="theme-color" content="#6c63ff" />
+  <meta property="og:title" content="WisdomWave — 명언 생성기" />
+  <meta property="og:description" content="매일 새로운 영감을 주는 명언 생성기" />
+  <meta property="og:type" content="website" />
+
+  <title>WisdomWave — 명언 생성기</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Skip navigation for screen readers -->
+  <a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="logo" aria-label="WisdomWave 홈">
+        <span class="logo-icon" aria-hidden="true">✦</span>
+        <span class="logo-text">WisdomWave</span>
+      </div>
+      <button
+        id="theme-toggle"
+        class="icon-btn"
+        aria-label="다크모드 전환"
+        title="다크/라이트 모드 전환"
+      >
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main-content" role="main">
+
+    <!-- Quote Display Section -->
+    <section class="quote-section" aria-label="오늘의 명언">
+      <div class="quote-card" id="quote-card" tabindex="0" aria-live="polite" aria-atomic="true">
+        <div class="quote-decoration" aria-hidden="true">❝</div>
+        <blockquote class="quote-text" id="quote-text" lang="ko">
+          명언을 불러오는 중...
+        </blockquote>
+        <footer class="quote-meta">
+          <cite class="quote-author" id="quote-author">—</cite>
+          <span class="quote-category" id="quote-category" aria-label="카테고리"></span>
+        </footer>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-row" role="group" aria-label="명언 액션">
+        <button
+          id="btn-new"
+          class="btn btn-primary"
+          aria-label="새 명언 보기"
+          title="새로운 명언 불러오기 (Space / N)"
+        >
+          <span aria-hidden="true">🎲</span> 새 명언
+        </button>
+        <button
+          id="btn-copy"
+          class="btn btn-secondary"
+          aria-label="명언 클립보드에 복사"
+          title="클립보드에 복사 (C)"
+        >
+          <span aria-hidden="true">📋</span> 복사
+        </button>
+        <button
+          id="btn-share"
+          class="btn btn-secondary"
+          aria-label="명언 공유하기"
+          title="공유하기 (S)"
+        >
+          <span aria-hidden="true">🔗</span> 공유
+        </button>
+        <button
+          id="btn-favorite"
+          class="btn btn-secondary btn-favorite"
+          aria-label="즐겨찾기에 추가"
+          title="즐겨찾기 토글 (F)"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">♡</span>
+        </button>
+      </div>
+
+      <!-- Keyboard hints -->
+      <p class="kbd-hint" aria-label="키보드 단축키 안내">
+        <kbd>Space</kbd> 새 명언 &nbsp;|&nbsp; <kbd>C</kbd> 복사 &nbsp;|&nbsp; <kbd>F</kbd> 즐겨찾기
+      </p>
+    </section>
+
+    <!-- Toast notification -->
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <!-- Share Modal -->
+    <div
+      id="share-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-modal-title"
+      hidden
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title" id="share-modal-title">🔗 명언 공유하기</h2>
+          <button
+            id="share-modal-close"
+            class="icon-btn modal-close"
+            aria-label="모달 닫기"
+          >✕</button>
+        </div>
+
+        <p class="modal-desc">아래 텍스트를 복사하거나 원하는 방법으로 공유하세요.</p>
+
+        <div class="share-text-box" id="share-text-box" aria-label="공유할 명언 텍스트"></div>
+
+        <button id="share-copy-btn" class="btn btn-primary btn-full" aria-label="공유 텍스트 복사">
+          <span aria-hidden="true">📋</span> 텍스트 복사
+        </button>
+
+        <div class="share-divider" aria-hidden="true"><span>또는 SNS로 공유</span></div>
+
+        <div class="share-links" role="group" aria-label="SNS 공유 링크">
+          <a
+            id="share-twitter"
+            class="share-link share-twitter"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter)로 공유"
+          >
+            <span aria-hidden="true">𝕏</span> Twitter / X
+          </a>
+          <a
+            id="share-facebook"
+            class="share-link share-facebook"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook으로 공유"
+          >
+            <span aria-hidden="true">f</span> Facebook
+          </a>
+          <a
+            id="share-threads"
+            class="share-link share-threads"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Threads로 공유"
+          >
+            <span aria-hidden="true">@</span> Threads
+          </a>
+          <a
+            id="share-line"
+            class="share-link share-line"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LINE으로 공유"
+          >
+            <span aria-hidden="true">💚</span> LINE
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MANAGEMENT SECTION ===== -->
+    <section class="manage-section" aria-label="명언 관리">
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="명언 관리 탭">
+        <button
+          class="tab-btn active"
+          role="tab"
+          id="tab-add"
+          aria-selected="true"
+          aria-controls="panel-add"
+        >
+          ✏️ 명언 추가
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-my"
+          aria-selected="false"
+          aria-controls="panel-my"
+        >
+          📚 내 명언
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-favorites"
+          aria-selected="false"
+          aria-controls="panel-favorites"
+        >
+          ⭐ 즐겨찾기
+        </button>
+      </div>
+
+      <!-- Tab Panel: Add Quote -->
+      <div
+        class="tab-panel active"
+        id="panel-add"
+        role="tabpanel"
+        aria-labelledby="tab-add"
+      >
+        <form id="add-quote-form" novalidate aria-label="새 명언 추가 폼">
+          <div class="form-group">
+            <label for="input-quote" class="form-label">명언 내용 <span aria-hidden="true">*</span></label>
+            <textarea
+              id="input-quote"
+              class="form-textarea"
+              name="quote"
+              placeholder="인생을 바꾸는 한 마디를 입력하세요..."
+              rows="3"
+              maxlength="300"
+              aria-required="true"
+              aria-describedby="quote-char-count quote-error"
+            ></textarea>
+            <div class="form-row-meta">
+              <span id="quote-error" class="form-error" role="alert" aria-live="assertive" hidden></span>
+              <span id="quote-char-count" class="char-count" aria-live="polite">0 / 300</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-author" class="form-label">저자</label>
+              <input
+                type="text"
+                id="input-author"
+                class="form-input"
+                name="author"
+                placeholder="이름 또는 출처"
+                maxlength="60"
+                aria-describedby="author-error"
+              />
+              <span id="author-error" class="form-error" role="alert" aria-live="assertive" hidden></span>
+            </div>
+            <div class="form-group">
+              <label for="input-category" class="form-label">카테고리</label>
+              <select id="input-category" class="form-select" name="category">
+                <option value="삶">삶</option>
+                <option value="도전">도전</option>
+                <option value="성공">성공</option>
+                <option value="행복">행복</option>
+                <option value="지혜">지혜</option>
+                <option value="관계">관계</option>
+                <option value="창의">창의</option>
+                <option value="기타" selected>기타</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-add" class="btn btn-primary btn-full">
+            <span aria-hidden="true">✚</span> 명언 추가하기
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab Panel: My Quotes -->
+      <div
+        class="tab-panel"
+        id="panel-my"
+        role="tabpanel"
+        aria-labelledby="tab-my"
+        hidden
+      >
+        <div id="my-quotes-list" class="quote-list" aria-label="내가 추가한 명언 목록">
+          <p class="empty-state" id="my-empty-msg">아직 추가한 명언이 없습니다.<br/>위 탭에서 첫 번째 명언을 등록해보세요! 🌱</p>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Favorites -->
+      <div
+        class="tab-panel"
+        id="panel-favorites"
+        role="tabpanel"
+        aria-labelledby="tab-favorites"
+        hidden
+      >
+        <div id="favorites-list" class="quote-list" aria-label="즐겨찾기 명언 목록">
+          <p class="empty-state" id="fav-empty-msg">즐겨찾기한 명언이 없습니다.<br/>♡ 버튼으로 마음에 드는 명언을 저장하세요! ⭐</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      <span aria-hidden="true">✦</span> WisdomWave &copy; 2026 &nbsp;·&nbsp;
+      <span id="total-count" aria-live="polite"></span>
+    </p>
+    <p class="footer-sub">바이브코딩 입문 프로젝트 | Vanilla JS + CSS</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
